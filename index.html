@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where Have You Been</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    overflow-x: hidden;
+    color: #f5f5f5;
+
+    /* FUNDO – imagem inteira visível */
+    background-image: url('./Lupe Art.png');
+    background-size: contain;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: #0f0f0f;
+
+    transition: background-position 0.1s linear;
+}
+
+/* Escurecimento artístico */
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.35),
+        rgba(0, 0, 0, 0.65)
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    min-height: 300vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    z-index: 1;
+}
+
+.letter-content {
+    max-width: 800px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 60px 50px;
+    border-radius: 18px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+    color: #2d3e2d;
+    line-height: 1.9;
+
+    position: sticky;
+    top: 50px;
+
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.letter-content.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h1 {
+    font-size: 2.8em;
+    color: #2d5016;
+    margin-bottom: 40px;
+    text-align: center;
+    font-style: italic;
+    border-bottom: 2px solid #6b9d4d;
+    padding-bottom: 20px;
+}
+
+p {
+    font-size: 1.15em;
+    margin-bottom: 25px;
+    text-align: justify;
+    color: #3a3a3a;
+}
+
+.highlight {
+    color: #2d5016;
+    font-weight: 600;
+}
+
+.signature {
+    margin-top: 50px;
+    text-align: right;
+    font-style: italic;
+    font-size: 1.4em;
+    color: #4a7c2c;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+        background-position: center top;
+    }
+
+    .letter-content {
+        padding: 40px 30px;
+        top: 20px;
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+
+    p {
+        font-size: 1em;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-overlay"></div>
+
+<div class="container">
+<div class="letter-content" id="letter">
+
+<h1>Where Have You Been</h1>
+
+<p>É estranho, mas é incrível. Não sei descrever como, mesmo por um dia — ou por algumas horas — você vibrou a minha alma. Agora estou aqui, sem conseguir parar de pensar em você. Inclusive, escrevo isso porque, infelizmente, não posso estar com você neste momento.</p>
+
+<p>Escutando Lana Del Rey enquanto reflito. Sim, em tão pouco tempo você já me faz refletir. Temos uma década de diferença de idade, mas, de alguma forma, sinto que eu é que sou o mais novo aqui. Você é inteligente, sagaz e de uma beleza que me faz questionar se já vi algo igual.</p>
+
+<p>Isso também explica por que senti algo especial naquele dia em que te vi por apenas alguns segundos.</p>
+
+<p>Posso dizer que valeu toda a ansiedade daquela sexta-feira. Poder estar com você, te conhecer, segurar sua mão, conversar enquanto tomávamos um café, encarar seus olhos — que, de alguma forma, me tiravam a atenção de todo o resto — e, se não bastasse, o seu sorriso… Droga, agora estou todo bobo aqui.</p>
+
+<p>O <span class="highlight">verde</span>… cor que corresponde à sensação provocada na visão humana pela radiação monocromática cujo comprimento de onda está entre 492 e 577 nanômetros. De alguma forma, passei a gostar dessa cor, que, por curiosidade, representa esperança e liberdade. Apesar de não acreditar muito em coincidências, são sentimentos reais que você me traz.</p>
+
+<p><span class="highlight">Lupe</span>, não dá para saber o futuro, mas dá para saber o agora. E o que sinto agora por você é muito forte e real. Acho que eu precisava disso: passar o dia flutuando, pensando em alguém, fazendo planos, revendo e rindo ao lembrar de situações diversas e confortantes ao seu lado.</p>
+
+<p>Posso estar sendo emocionado demais, porém não me importo. A única coisa que me importa agora é você. Por isso, quero dizer: muito obrigado por fazer esse romântico retraído sorrir novamente.</p>
+
+<div class="signature">♥</div>
+
+</div>
+</div>
+
+<script>
+const letter = document.getElementById('letter');
+
+window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+
+    /* Parallax suave sem cortar a imagem */
+    document.body.style.backgroundPosition =
+        `center ${scrollY * 0.15}px`;
+
+    if (scrollY > 80) {
+        letter.classList.add('visible');
+    }
+});
+
+window.addEventListener('load', () => {
+    if (window.scrollY > 80) {
+        letter.classList.add('visible');
+    }
+});
+</script>
+
+</body>
+</html>
+
